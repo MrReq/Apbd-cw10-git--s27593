@@ -1,0 +1,25 @@
+@model Apbd_cw10_git__s27593.ViewModels.CreateNoteViewModel
+
+<h2>New note</h2>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label asp-for="Title"></label><br />
+        <input asp-for="Title"/>
+    </div>
+
+    <br/>
+
+    <div>
+        <label asp-for="Content"></label><br />
+        <textarea asp-for="Content"></textarea>
+    </div>
+
+    <br/>
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>

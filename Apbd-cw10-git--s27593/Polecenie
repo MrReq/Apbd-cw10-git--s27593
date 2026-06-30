@@ -1,0 +1,101 @@
+﻿Ćwiczenia 10
+Below you can find the full exercise content together with downloadable attachments.
+
+Zadanie programistyczne: Panel użytkownika
+Zadanie do wykładu 10 dotyczy bezpieczeństwa kont użytkowników. Budujecie prostą aplikację ASP.NET Core MVC, w której użytkownik może się zarejestrować, zalogować, zobaczyć prywatny panel i wejść na stronę admina tylko wtedy, gdy ma odpowiednią rolę.
+
+Cel zadania
+Nie chodzi o zrobienie drugiego Facebooka. Chodzi o to, żebyście praktycznie przećwiczyli hashowanie haseł, uwierzytelnianie i autoryzację.
+
+Co aplikacja ma umożliwiać
+założenie konta,
+zalogowanie się,
+wylogowanie się,
+zobaczenie prywatnego panelu po zalogowaniu,
+dodanie prywatnej notatki,
+wejście na stronę administracyjną tylko jako Admin.
+Minimalny model
+AppUser
+Id
+Email
+PasswordHash
+Role
+CreatedAt
+UserNote
+Id
+AppUserId
+Title
+Content
+CreatedAt
+Co aplikacja ma robić
+Strona /Account/Register pozwala utworzyć konto.
+Podczas rejestracji użytkownik podaje Email i Password.
+Hasło nie może zostać zapisane w bazie w postaci jawnej.
+Strona /Account/Login pozwala się zalogować.
+Po zalogowaniu użytkownik może wejść na /Dashboard.
+Niezalogowany użytkownik nie może wejść na /Dashboard.
+Użytkownik może dodać prywatną notatkę widoczną tylko dla niego.
+Strona /Admin jest dostępna tylko dla użytkownika z rolą Admin.
+Aplikacja ma umożliwiać wylogowanie.
+Wymagania techniczne
+Użyjcie ASP.NET Core MVC.
+Dane użytkowników możecie zapisać przez EF Core albo przez prostą warstwę repozytorium.
+Do hashowania haseł użyjcie gotowego mechanizmu: ASP.NET Core Identity PasswordHasher, BCrypt.Net-Next albo innej sprawdzonej biblioteki do haseł.
+Nie używajcie samodzielnie SHA-256 ani MD5 do przechowywania haseł.
+Nie zapisujcie hasła w logach, widokach, komunikatach błędów ani README.
+Dla aplikacji MVC najprościej użyć cookie authentication.
+Zabezpieczcie prywatne akcje przez [Authorize].
+Stronę administracyjną zabezpieczcie przez rolę, na przykład [Authorize(Roles = "Admin")].
+Dodajcie walidację rejestracji: Email jest wymagany, Password jest wymagany, Password ma co najmniej 8 znaków.
+Przy błędnym logowaniu pokazujcie ogólny komunikat. Nie zdradzajcie, czy błędny był email, czy hasło.
+Uwaga: ukrycie linku w menu nie jest zabezpieczeniem. Autoryzacja musi być na akcji kontrolera albo na kontrolerze.
+Wariant uproszczony
+Nie musicie używać pełnego ASP.NET Core Identity, jeżeli to byłoby za dużo na to zadanie. Możecie zrobić uproszczoną wersję:
+
+zapisujecie użytkownika w tabeli AppUsers,
+hasło hashujecie przez PasswordHasher albo BCrypt,
+po poprawnym logowaniu tworzycie ClaimsPrincipal,
+logujecie użytkownika przez HttpContext.SignInAsync,
+wylogowujecie przez HttpContext.SignOutAsync.
+Role i autoryzacja
+Każdy nowy użytkownik dostaje rolę User.
+Jeden użytkownik testowy ma mieć rolę Admin.
+Zwykły użytkownik nie może wejść na /Admin.
+Niezalogowany użytkownik po wejściu na /Dashboard powinien zostać przekierowany do logowania.
+Wskazówki bezpieczeństwa
+Sól powinna być obsłużona przez bibliotekę haszującą albo mechanizm Identity. Jeżeli dodacie pepper, trzymajcie go poza bazą, na przykład w user secrets albo konfiguracji środowiska. Nie commitujcie sekretów produkcyjnych do repozytorium.
+
+Co oddać
+Oddajcie projekt albo link do repozytorium. Dodajcie README.md, w którym napiszecie:
+
+jak uruchomić aplikację,
+jak utworzyć użytkownika testowego,
+jak zalogować się jako Admin,
+gdzie jest kod hashowania hasła,
+gdzie jest konfiguracja uwierzytelniania,
+które akcje są zabezpieczone przez [Authorize].
+Nie wpisujcie w README prawdziwych haseł produkcyjnych ani sekretów. Jeżeli podajecie hasło testowe, ma być wyłącznie lokalne i przykładowe.
+
+Lista kontrolna przed oddaniem
+Czy aplikacja się uruchamia?
+Czy rejestracja działa?
+Czy w bazie nie ma hasła w postaci jawnej?
+Czy logowanie działa dla poprawnych danych?
+Czy logowanie nie działa dla błędnych danych?
+Czy niezalogowany użytkownik nie widzi panelu prywatnego?
+Czy zwykły użytkownik nie może wejść na panel admina?
+Czy admin może wejść na /Admin?
+Czy wylogowanie działa?
+Czy prywatne notatki jednego użytkownika nie są widoczne dla innego użytkownika?
+Pytania do README
+Odpowiedzcie krótko:
+
+Dlaczego nie wolno przechowywać haseł w postaci jawnej?
+Dlaczego sam SHA-256 nie jest dobrym wyborem do haseł?
+Po co używa się soli?
+Czym różni się sól od pieprzu?
+Czym różni się uwierzytelnienie od autoryzacji?
+Dlaczego ukrycie linku w widoku nie wystarcza jako zabezpieczenie?
+Dlaczego komunikat „nie ma takiego użytkownika” przy logowaniu może być problemem?
+Kiedy uznaję zadanie za zrobione
+Zadanie jest OK, jeżeli aplikacja działa jako proste MVC, umożliwia rejestrację i logowanie, nie przechowuje haseł jawnie, poprawnie chroni prywatne i administracyjne strony oraz jasno pokazuje różnicę między uwierzytelnieniem i autoryzacją.

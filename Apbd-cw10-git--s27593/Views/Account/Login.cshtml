@@ -1,0 +1,29 @@
+@model Apbd_cw10_git__s27593.ViewModels.LoginViewModel
+
+<h2>Login</h2>
+
+<form asp-action="Login" method="post">
+
+    <div>
+        <label asp-for="Email"></label><br />
+        <input asp-for="Email"/>
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <br/>
+
+    <div>
+        <label asp-for="Password"></label><br />
+        <input asp-for="Password"/>
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <br/>
+
+    <button type="submit">
+        Login
+    </button>
+
+</form>
+
+<div asp-validation-summary="All"></div>

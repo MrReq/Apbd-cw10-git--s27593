@@ -1,0 +1,26 @@
+@model IEnumerable<Apbd_cw10_git__s27593.Models.UserNote>
+
+<h2>My notes</h2>
+
+<p>
+    <a asp-action="Create">Add note</a>
+</p>
+
+<table border="1">
+
+    <tr>
+        <th>Title</th>
+        <th>Content</th>
+        <th>Created</th>
+    </tr>
+
+    @foreach(var note in Model)
+    {
+        <tr>
+            <td>@note.Title</td>
+            <td>@note.Content</td>
+            <td>@note.CreatedAt</td>
+        </tr>
+    }
+
+</table>

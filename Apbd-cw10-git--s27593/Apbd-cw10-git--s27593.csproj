@@ -7,4 +7,24 @@
         <RootNamespace>Apbd_cw10_git__s27593</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+      <Folder Include="DAL\" />
+      <Folder Include="DTOs\Requests\" />
+      <Folder Include="DTOs\Responses\" />
+      <Folder Include="Repositories\" />
+      <Folder Include="Services\Implementation\" />
+      <Folder Include="Services\Interfaces\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+      <PackageReference Include="Microsoft.AspNetCore.Authentication.Cookies" Version="2.3.11" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Relational.Design" Version="2.0.0-preview1-final" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.9" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.9">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+    </ItemGroup>
+
 </Project>
